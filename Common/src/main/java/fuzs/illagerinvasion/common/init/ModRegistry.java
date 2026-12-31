@@ -12,21 +12,22 @@ import fuzs.illagerinvasion.common.world.level.block.MagicFireBlock;
 import fuzs.illagerinvasion.common.world.level.levelgen.structure.templatesystem.DataMarkerStructureProcessor;
 import fuzs.multiloaderdataextensions.common.api.v2.DataMapRegistrar;
 import fuzs.multiloaderdataextensions.common.api.v2.DataMapToken;
-import fuzs.puzzleslib.common.api.data.v2.AbstractDatapackRegistriesProvider;
 import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Util;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Instrument;
+import net.minecraft.world.item.Instruments;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
@@ -37,14 +38,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.material.MapColor;
 
 public class ModRegistry {
-    public static final RegistrySetBuilder REGISTRY_SET_BUILDER = new RegistrySetBuilder().add(Registries.TRIM_MATERIAL,
-                    ModRegistry::boostrapTrimMaterials)
-            .add(Registries.INSTRUMENT, ModRegistry::boostrapInstruments)
-            .add(Registries.STRUCTURE, ModStructures::bootstrap)
-            .add(Registries.STRUCTURE_SET, ModStructureSets::bootstrap)
-            .add(Registries.TEMPLATE_POOL, ModTemplatePools::bootstrap)
-            .add(Registries.PROCESSOR_LIST, ModRegistry::boostrapStructureProcessorLists);
-
     static final RegistryManager REGISTRIES = RegistryManager.from(IllagerInvasion.MOD_ID);
     public static final Holder.Reference<Block> IMBUING_TABLE_BLOCK = REGISTRIES.registerBlock("imbuing_table",
             ImbuingTableBlock::new,
@@ -141,18 +134,14 @@ public class ModRegistry {
     }
 
     public static void boostrapTrimMaterials(BootstrapContext<TrimMaterial> context) {
-        AbstractDatapackRegistriesProvider.registerTrimMaterial(context,
-                PLATINUM_TRIM_MATERIAL,
-                ModItems.PLATINUM_SHEET_ITEM.value(),
-                0x527D7C);
+        Identifier id = PLATINUM_TRIM_MATERIAL.identifier();
+        context.register(PLATINUM_TRIM_MATERIAL,
+                new TrimMaterial(id.withPrefix("trim/"),
+                        Component.translatable(Util.makeDescriptionId("trim_material", id)).withColor(0x527D7C)));
     }
 
     public static void boostrapInstruments(BootstrapContext<Instrument> context) {
-        AbstractDatapackRegistriesProvider.registerInstrument(context,
-                REVEAL_INSTRUMENT,
-                ModSoundEvents.HORN_OF_SIGHT_SOUND_EVENT,
-                7.0F,
-                64.0F);
+        Instruments.register(context, REVEAL_INSTRUMENT, ModSoundEvents.HORN_OF_SIGHT_SOUND_EVENT, 7.0F, 64.0F, 0);
     }
 
     public static void boostrapStructureProcessorLists(BootstrapContext<StructureProcessorList> context) {
