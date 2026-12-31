@@ -1,7 +1,7 @@
 package fuzs.illagerinvasion.common.data.client;
 
 import fuzs.illagerinvasion.common.IllagerInvasion;
-import fuzs.puzzleslib.common.api.data.v2.core.DataProviderContext;
+import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.data.AtlasIds;

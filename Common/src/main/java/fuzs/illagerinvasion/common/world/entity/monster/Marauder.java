@@ -84,7 +84,7 @@ public class Marauder extends AbstractIllager implements RangedAttackMob {
 
     public float getChargingProgress(float partialTick) {
         float rangedAttackTime = Mth.lerp(partialTick, this.rangedAttackTimeO, this.entityData.get(RANGED_ATTACK_TIME));
-        return 1.0F - Mth.clamp(rangedAttackTime / RANGED_ATTACK_INTERVAL, 0.0F, 1.0F);
+        return 1.0F - Math.clamp(rangedAttackTime / RANGED_ATTACK_INTERVAL, 0.0F, 1.0F);
     }
 
     public void setRangedAttackTime(int attackTime) {

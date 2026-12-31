@@ -22,15 +22,15 @@ import java.util.Map;
 import java.util.Optional;
 
 public class ModStructures {
-    public static final ResourceKey<Structure> FIRECALLER_HUT = ModRegistry.REGISTRIES.makeResourceKey(Registries.STRUCTURE,
+    public static final ResourceKey<Structure> FIRECALLER_HUT = ModRegistry.REGISTRIES.key(Registries.STRUCTURE,
             "firecaller_hut");
-    public static final ResourceKey<Structure> ILLAGER_FORT = ModRegistry.REGISTRIES.makeResourceKey(Registries.STRUCTURE,
+    public static final ResourceKey<Structure> ILLAGER_FORT = ModRegistry.REGISTRIES.key(Registries.STRUCTURE,
             "illager_fort");
-    public static final ResourceKey<Structure> ILLUSIONER_TOWER = ModRegistry.REGISTRIES.makeResourceKey(Registries.STRUCTURE,
+    public static final ResourceKey<Structure> ILLUSIONER_TOWER = ModRegistry.REGISTRIES.key(Registries.STRUCTURE,
             "illusioner_tower");
-    public static final ResourceKey<Structure> LABYRINTH = ModRegistry.REGISTRIES.makeResourceKey(Registries.STRUCTURE,
+    public static final ResourceKey<Structure> LABYRINTH = ModRegistry.REGISTRIES.key(Registries.STRUCTURE,
             "labyrinth");
-    public static final ResourceKey<Structure> SORCERER_HUT = ModRegistry.REGISTRIES.makeResourceKey(Registries.STRUCTURE,
+    public static final ResourceKey<Structure> SORCERER_HUT = ModRegistry.REGISTRIES.key(Registries.STRUCTURE,
             "sorcerer_hut");
 
     public static void bootstrap(BootstrapContext<Structure> context) {

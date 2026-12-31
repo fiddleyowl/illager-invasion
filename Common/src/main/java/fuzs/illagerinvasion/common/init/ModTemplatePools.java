@@ -15,79 +15,79 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSetting
 import java.util.function.Function;
 
 public class ModTemplatePools {
-    public static final ResourceKey<StructureTemplatePool> FIRECALLER_HUT_BASE_PLATES = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> FIRECALLER_HUT_BASE_PLATES = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "firecaller_hut/base_plates");
-    public static final ResourceKey<StructureTemplatePool> FIRECALLER_HUT_FEATURES = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> FIRECALLER_HUT_FEATURES = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "firecaller_hut/features");
-    public static final ResourceKey<StructureTemplatePool> FIRECALLER_HUT_HUTS = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> FIRECALLER_HUT_HUTS = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "firecaller_hut/huts");
-    public static final ResourceKey<StructureTemplatePool> ILLAGER_FORT = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> ILLAGER_FORT = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "illager_fort/illager_fort");
-    public static final ResourceKey<StructureTemplatePool> ILLUSIONER_TOWER = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> ILLUSIONER_TOWER = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "illusioner_tower/illusioner_tower");
-    public static final ResourceKey<StructureTemplatePool> LABYRINTH_HALLS = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> LABYRINTH_HALLS = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "labyrinth/halls");
-    public static final ResourceKey<StructureTemplatePool> LABYRINTH_ROOMS = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> LABYRINTH_ROOMS = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "labyrinth/rooms");
-    public static final ResourceKey<StructureTemplatePool> LABYRINTH_TOWERS = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> LABYRINTH_TOWERS = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "labyrinth/towers");
-    public static final ResourceKey<StructureTemplatePool> SORCERER_HUT = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> SORCERER_HUT = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "sorcerer_hut/sorcerer_hut");
-    public static final ResourceKey<StructureTemplatePool> MOBS_ALCHEMIST = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_ALCHEMIST = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/alchemist");
-    public static final ResourceKey<StructureTemplatePool> MOBS_ALLAY = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_ALLAY = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/allay");
-    public static final ResourceKey<StructureTemplatePool> MOBS_ARCHIVIST = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_ARCHIVIST = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/archivist");
-    public static final ResourceKey<StructureTemplatePool> MOBS_BASHER = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_BASHER = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/basher");
-    public static final ResourceKey<StructureTemplatePool> MOBS_EVOKER = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_EVOKER = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/evoker");
-    public static final ResourceKey<StructureTemplatePool> MOBS_FIRECALLER = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_FIRECALLER = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/firecaller");
-    public static final ResourceKey<StructureTemplatePool> MOBS_ILLUSIONER = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_ILLUSIONER = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/illusioner");
-    public static final ResourceKey<StructureTemplatePool> MOBS_INQUISITOR = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_INQUISITOR = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/inquisitor");
-    public static final ResourceKey<StructureTemplatePool> MOBS_LLAMA = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_LLAMA = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/llama");
-    public static final ResourceKey<StructureTemplatePool> MOBS_MARAUDER = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_MARAUDER = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/marauder");
-    public static final ResourceKey<StructureTemplatePool> MOBS_NECROMANCER = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_NECROMANCER = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/necromancer");
-    public static final ResourceKey<StructureTemplatePool> MOBS_PILLAGER = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_PILLAGER = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/pillager");
-    public static final ResourceKey<StructureTemplatePool> MOBS_PROVOKER = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_PROVOKER = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/provoker");
-    public static final ResourceKey<StructureTemplatePool> MOBS_SORCERER = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_SORCERER = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/sorcerer");
-    public static final ResourceKey<StructureTemplatePool> MOBS_VILLAGER = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_VILLAGER = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/villager");
-    public static final ResourceKey<StructureTemplatePool> MOBS_VINDICATOR = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<StructureTemplatePool> MOBS_VINDICATOR = ModRegistry.REGISTRIES.key(
             Registries.TEMPLATE_POOL,
             "mobs/vindicator");
 

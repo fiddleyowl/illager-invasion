@@ -15,21 +15,21 @@ import java.util.Map;
 
 public class ModLootTables {
     static final Map<Identifier, ResourceKey<LootTable>> LOOT_TABLE_INJECTIONS = new HashMap<>();
-    public static final ResourceKey<LootTable> ILLAGER_FORT_TOWER = ModRegistry.REGISTRIES.makeResourceKey(Registries.LOOT_TABLE,
+    public static final ResourceKey<LootTable> ILLAGER_FORT_TOWER = ModRegistry.REGISTRIES.key(Registries.LOOT_TABLE,
             "chests/illager_fort_tower");
-    public static final ResourceKey<LootTable> ILLAGER_FORT_GROUND = ModRegistry.REGISTRIES.makeResourceKey(Registries.LOOT_TABLE,
+    public static final ResourceKey<LootTable> ILLAGER_FORT_GROUND = ModRegistry.REGISTRIES.key(Registries.LOOT_TABLE,
             "chests/illager_fort_ground");
-    public static final ResourceKey<LootTable> ILLUSIONER_TOWER_ENTRANCE = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<LootTable> ILLUSIONER_TOWER_ENTRANCE = ModRegistry.REGISTRIES.key(
             Registries.LOOT_TABLE,
             "chests/illusioner_tower_entrance");
-    public static final ResourceKey<LootTable> ILLUSIONER_TOWER_STAIRS = ModRegistry.REGISTRIES.makeResourceKey(
+    public static final ResourceKey<LootTable> ILLUSIONER_TOWER_STAIRS = ModRegistry.REGISTRIES.key(
             Registries.LOOT_TABLE,
             "chests/illusioner_tower_stairs");
-    public static final ResourceKey<LootTable> LABYRINTH = ModRegistry.REGISTRIES.makeResourceKey(Registries.LOOT_TABLE,
+    public static final ResourceKey<LootTable> LABYRINTH = ModRegistry.REGISTRIES.key(Registries.LOOT_TABLE,
             "chests/labyrinth");
-    public static final ResourceKey<LootTable> LABYRINTH_MAP = ModRegistry.REGISTRIES.makeResourceKey(Registries.LOOT_TABLE,
+    public static final ResourceKey<LootTable> LABYRINTH_MAP = ModRegistry.REGISTRIES.key(Registries.LOOT_TABLE,
             "chests/labyrinth_map");
-    public static final ResourceKey<LootTable> SORCERER_HUT = ModRegistry.REGISTRIES.makeResourceKey(Registries.LOOT_TABLE,
+    public static final ResourceKey<LootTable> SORCERER_HUT = ModRegistry.REGISTRIES.key(Registries.LOOT_TABLE,
             "chests/sorcerer_hut");
     public static final ResourceKey<LootTable> ILLUSIONER_INJECTION = registerLootTableInjection(EntityTypes.ILLUSIONER.getDefaultLootTable()
             .orElseThrow());
@@ -43,7 +43,7 @@ public class ModLootTables {
     }
 
     static ResourceKey<LootTable> registerLootTableInjection(ResourceKey<LootTable> resourceKey) {
-        ResourceKey<LootTable> newResourceKey = ModRegistry.REGISTRIES.makeResourceKey(Registries.LOOT_TABLE,
+        ResourceKey<LootTable> newResourceKey = ModRegistry.REGISTRIES.key(Registries.LOOT_TABLE,
                 "inject/" + resourceKey.identifier().getPath());
         LOOT_TABLE_INJECTIONS.put(resourceKey.identifier(), newResourceKey);
         return newResourceKey;

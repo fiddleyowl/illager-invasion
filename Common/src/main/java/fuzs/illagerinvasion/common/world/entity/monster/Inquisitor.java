@@ -200,7 +200,7 @@ public class Inquisitor extends AbstractIllager implements Stunnable {
     @Override
     protected void blockedByItem(LivingEntity defender, DamageSource source, float damage) {
         this.knockBack(defender);
-        defender.hurtMarked = true;
+        defender.syncVelocity = true;
         defender.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200, 0));
     }
 

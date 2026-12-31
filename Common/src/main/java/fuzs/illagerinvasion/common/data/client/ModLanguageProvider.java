@@ -8,7 +8,7 @@ import fuzs.illagerinvasion.common.init.ModSoundEvents;
 import fuzs.illagerinvasion.common.world.inventory.ImbuingMenu;
 import fuzs.illagerinvasion.common.world.level.block.ImbuingTableBlock;
 import fuzs.puzzleslib.common.api.client.data.v2.AbstractLanguageProvider;
-import fuzs.puzzleslib.common.api.data.v2.core.DataProviderContext;
+import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.init.v3.registry.ResourceKeyHelper;
 
 public class ModLanguageProvider extends AbstractLanguageProvider {

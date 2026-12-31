@@ -13,7 +13,7 @@ import fuzs.illagerinvasion.common.world.level.levelgen.structure.templatesystem
 import fuzs.multiloaderdataextensions.common.api.v2.DataMapRegistrar;
 import fuzs.multiloaderdataextensions.common.api.v2.DataMapToken;
 import fuzs.puzzleslib.common.api.data.v2.AbstractDatapackRegistriesProvider;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistrySetBuilder;
@@ -75,9 +75,9 @@ public class ModRegistry {
             Registries.PARTICLE_TYPE,
             "necromancer_buff",
             () -> new SimpleParticleType(false));
-    public static final ResourceKey<TrimMaterial> PLATINUM_TRIM_MATERIAL = REGISTRIES.makeResourceKey(Registries.TRIM_MATERIAL,
+    public static final ResourceKey<TrimMaterial> PLATINUM_TRIM_MATERIAL = REGISTRIES.key(Registries.TRIM_MATERIAL,
             "platinum");
-    public static final ResourceKey<Instrument> REVEAL_INSTRUMENT = REGISTRIES.makeResourceKey(Registries.INSTRUMENT,
+    public static final ResourceKey<Instrument> REVEAL_INSTRUMENT = REGISTRIES.key(Registries.INSTRUMENT,
             "reveal");
     public static final Holder.Reference<CreativeModeTab> CREATIVE_MODE_TAB = REGISTRIES.registerCreativeModeTab(
             ModItems.HORN_OF_SIGHT_ITEM);

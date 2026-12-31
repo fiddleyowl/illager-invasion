@@ -1,7 +1,7 @@
 package fuzs.illagerinvasion.common.client.model.geom;
 
 import fuzs.illagerinvasion.common.IllagerInvasion;
-import fuzs.puzzleslib.common.api.client.init.v1.ModelLayerFactory;
+import fuzs.puzzleslib.common.api.client.init.v2.model.ModelLayerFactory;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.ArmorModelSet;
 
