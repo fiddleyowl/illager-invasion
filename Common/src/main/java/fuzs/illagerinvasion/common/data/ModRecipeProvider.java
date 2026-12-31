@@ -1,24 +1,28 @@
 package fuzs.illagerinvasion.common.data;
 
 import fuzs.illagerinvasion.common.init.ModItems;
-import fuzs.puzzleslib.common.api.data.v2.AbstractRecipeProvider;
-import fuzs.puzzleslib.common.api.data.v2.core.DataProviderContext;
+import fuzs.illagerinvasion.common.init.ModRegistry;
+import fuzs.puzzleslib.common.api.data.v3.recipes.AbstractBrewingProvider;
+import fuzs.puzzleslib.common.api.data.v3.recipes.AbstractRecipeProvider;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 
 public class ModRecipeProvider extends AbstractRecipeProvider {
 
-    public ModRecipeProvider(DataProviderContext context) {
-        super(context);
+    public ModRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
 
     @Override
-    public void addRecipes(RecipeOutput recipeOutput) {
-        ShapedRecipeBuilder.shaped(this.items(), RecipeCategory.MISC, ModItems.HALLOWED_GEM_ITEM.value())
+    public void buildRecipes() {
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, ModItems.HALLOWED_GEM_ITEM.value())
                 .define('#', Items.AMETHYST_SHARD)
                 .define('B', ModItems.UNUSUAL_DUST_ITEM.value())
                 .define('R', ModItems.ILLUSIONARY_DUST_ITEM.value())
@@ -30,8 +34,8 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
                         this.has(ModItems.UNUSUAL_DUST_ITEM.value()))
                 .unlockedBy(getHasName(ModItems.ILLUSIONARY_DUST_ITEM.value()),
                         this.has(ModItems.ILLUSIONARY_DUST_ITEM.value()))
-                .save(recipeOutput);
-        ShapedRecipeBuilder.shaped(this.items(), RecipeCategory.DECORATIONS, ModItems.IMBUING_TABLE_ITEM.value())
+                .save(this.output);
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, ModItems.IMBUING_TABLE_ITEM.value())
                 .define('#',
                         Ingredient.of(Items.COPPER_BLOCK.weathering().unaffected(),
                                 Items.COPPER_BLOCK.waxed().unaffected()))
@@ -44,13 +48,13 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
                 .pattern("#E#")
                 .unlockedBy(getHasName(ModItems.PRIMAL_ESSENCE_ITEM.value()),
                         this.has(ModItems.PRIMAL_ESSENCE_ITEM.value()))
-                .save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(this.items(), RecipeCategory.MISC, ModItems.PLATINUM_SHEET_ITEM.value())
+                .save(this.output);
+        ShapelessRecipeBuilder.shapeless(this.items, RecipeCategory.MISC, ModItems.PLATINUM_SHEET_ITEM.value())
                 .requires(ModItems.PLATINUM_CHUNK_ITEM.value(), 4)
                 .unlockedBy(getHasName(ModItems.PLATINUM_CHUNK_ITEM.value()),
                         this.has(ModItems.PLATINUM_CHUNK_ITEM.value()))
-                .save(recipeOutput);
-        ShapedRecipeBuilder.shaped(this.items(), RecipeCategory.TOOLS, ModItems.HORN_OF_SIGHT_ITEM.value())
+                .save(this.output);
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.TOOLS, ModItems.HORN_OF_SIGHT_ITEM.value())
                 .define('#', Items.GOLD_INGOT)
                 .define('H', Items.GOAT_HORN)
                 .define('G', ModItems.HALLOWED_GEM_ITEM.value())
@@ -59,6 +63,20 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
                 .pattern(" # ")
                 .unlockedBy(getHasName(ModItems.HALLOWED_GEM_ITEM.value()),
                         this.has(ModItems.HALLOWED_GEM_ITEM.value()))
-                .save(recipeOutput);
+                .save(this.output);
+    }
+
+    public static class Brewing extends AbstractBrewingProvider {
+
+        public Brewing(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+            super(recipes, advancements);
+        }
+
+        @Override
+        protected void buildMixes() {
+            this.buildMix(Potions.AWKWARD, Items.GOAT_HORN, ModRegistry.BERSERKING_POTION);
+            this.buildMix(ModRegistry.BERSERKING_POTION, Items.REDSTONE, ModRegistry.LONG_BERSERKING_POTION);
+            this.buildMix(ModRegistry.BERSERKING_POTION, Items.GLOWSTONE_DUST, ModRegistry.STRONG_BERSERKING_POTION);
+        }
     }
 }
