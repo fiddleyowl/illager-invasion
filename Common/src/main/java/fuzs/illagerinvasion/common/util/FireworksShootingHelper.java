@@ -56,7 +56,7 @@ public class FireworksShootingHelper {
     }
 
     private static FireworkExplosion createFireworkExplosion(DyeColor dyeColor) {
-        IntList intList = IntLists.singleton(dyeColor.getFireworkColor());
+        IntList intList = IntLists.singleton(FireworkExplosion.defaultFireworkTint(dyeColor));
         return new FireworkExplosion(FireworkExplosion.Shape.LARGE_BALL, intList, intList, false, false);
     }
 }

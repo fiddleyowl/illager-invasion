@@ -1,5 +1,6 @@
 classTweaker    v2  official
 accessible  field   net/minecraft/world/entity/AreaEffectCloud  potionContents  Lnet/minecraft/world/item/alchemy/PotionContents;
+extendable  method  net/minecraft/world/entity/LivingEntity canBeAffected   (Lnet/minecraft/world/effect/MobEffectInstance;)Z
 accessible  field   net/minecraft/world/entity/projectile/EvokerFangs   warmupDelayTicks    I
 accessible  field   net/minecraft/world/entity/projectile/EvokerFangs   clientSideAttackStarted Z
 extendable  method  net/minecraft/world/entity/projectile/EvokerFangs   dealDamageTo    (Lnet/minecraft/world/entity/LivingEntity;)V
