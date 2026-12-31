@@ -7,9 +7,9 @@ import fuzs.illagerinvasion.common.init.ModRegistry;
 import fuzs.illagerinvasion.common.init.ModSoundEvents;
 import fuzs.illagerinvasion.common.world.inventory.ImbuingMenu;
 import fuzs.illagerinvasion.common.world.level.block.ImbuingTableBlock;
-import fuzs.puzzleslib.common.api.client.data.v2.AbstractLanguageProvider;
+import fuzs.puzzleslib.common.api.client.data.v3.language.AbstractLanguageProvider;
+import fuzs.puzzleslib.common.api.client.data.v3.language.TranslationBuilder;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
-import fuzs.puzzleslib.common.api.init.v3.registry.ResourceKeyHelper;
 
 public class ModLanguageProvider extends AbstractLanguageProvider {
 
@@ -18,7 +18,8 @@ public class ModLanguageProvider extends AbstractLanguageProvider {
     }
 
     @Override
-    public void addTranslations(TranslationBuilder builder) {
+    public void addTranslations() {
+        TranslationBuilder builder = this;
         builder.addCreativeModeTab(ModRegistry.CREATIVE_MODE_TAB, IllagerInvasion.MOD_NAME);
         builder.add(ImbuingTableBlock.CONTAINER_IMBUE, "Imbue");
         builder.add(ImbuingMenu.ImbuingState.ENCHANTED_BOOK_MISSING.getComponent(), "%s is missing!");
@@ -28,8 +29,8 @@ public class ModLanguageProvider extends AbstractLanguageProvider {
         builder.add(ImbuingMenu.ImbuingState.ENCHANTMENTS_NOT_MATCHING.getComponent(), "Enchantments do not match!");
         builder.add(ImbuingMenu.ImbuingState.LEVELS_NOT_EQUAL.getComponent(), "Enchantment levels are not equal!");
         builder.add(ModItems.LOST_CANDLE_ITEM.value().getDescriptionId() + ".foundNearby", "%s found nearby");
-        builder.add(ResourceKeyHelper.getTranslationKey(ModRegistry.REVEAL_INSTRUMENT), "Reveal");
-        builder.add(ResourceKeyHelper.getTranslationKey(ModRegistry.PLATINUM_TRIM_MATERIAL), "Platinum Material");
+        builder.add(ModRegistry.REVEAL_INSTRUMENT, "Reveal");
+        builder.add(ModRegistry.PLATINUM_TRIM_MATERIAL, "Platinum Material");
         builder.add(ModItems.UNUSUAL_DUST_ITEM.value(), "Unusual Dust");
         builder.add(ModItems.MAGICAL_FIRE_CHARGE_ITEM.value(), "Magical Fire Charge");
         builder.add(ModItems.ILLUSIONARY_DUST_ITEM.value(), "Illusionary Dust");

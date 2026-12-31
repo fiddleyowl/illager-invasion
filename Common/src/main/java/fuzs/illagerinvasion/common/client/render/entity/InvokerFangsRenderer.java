@@ -39,8 +39,7 @@ public class InvokerFangsRenderer extends EvokerFangsRenderer {
                     this.model.renderType(TEXTURE_LOCATION),
                     renderState.lightCoords,
                     OverlayTexture.NO_OVERLAY,
-                    renderState.outlineColor,
-                    null);
+                    renderState.outlineColor);
             poseStack.popPose();
             super.submit(renderState, poseStack, nodeCollector, cameraRenderState);
         }

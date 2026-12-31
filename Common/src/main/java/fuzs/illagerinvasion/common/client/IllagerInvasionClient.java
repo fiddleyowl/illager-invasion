@@ -7,10 +7,8 @@ import fuzs.illagerinvasion.common.client.render.entity.*;
 import fuzs.illagerinvasion.common.init.ModEntityTypes;
 import fuzs.illagerinvasion.common.init.ModRegistry;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.EntityRenderersContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.client.core.v1.context.LayerDefinitionsContext;
-import fuzs.puzzleslib.common.api.client.core.v1.context.MenuScreensContext;
-import fuzs.puzzleslib.common.api.client.core.v1.context.ParticleProvidersContext;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.LayerDefinitions;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
@@ -27,33 +25,25 @@ import net.minecraft.client.renderer.entity.WitherSkullRenderer;
 public class IllagerInvasionClient implements ClientModConstructor {
 
     @Override
-    public void onRegisterMenuScreens(MenuScreensContext context) {
-        context.registerMenuScreen(ModRegistry.IMBUING_MENU_TYPE.value(), ImbuingScreen::new);
-    }
-
-    @Override
-    public void onRegisterEntityRenderers(EntityRenderersContext context) {
-        context.registerEntityRenderer(ModEntityTypes.PROVOKER_ENTITY_TYPE.value(), ProvokerRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.INVOKER_ENTITY_TYPE.value(), InvokerRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.SURRENDERED_ENTITY_TYPE.value(), SurrenderedRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.NECROMANCER_ENTITY_TYPE.value(), NecromancerRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.SKULL_BOLT_ENTITY_TYPE.value(), SkullBoltRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.BASHER_ENTITY_TYPE.value(), BasherRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.SORCERER_ENTITY_TYPE.value(), SorcererRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.ARCHIVIST_ENTITY_TYPE.value(), ArchivistRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.INQUISITOR_ENTITY_TYPE.value(), InquisitorRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.MARAUDER_ENTITY_TYPE.value(), MarauderRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.ALCHEMIST_ENTITY_TYPE.value(), AlchemistRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.FIRECALLER_ENTITY_TYPE.value(), FirecallerRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.INVOKER_FANGS_ENTITY_TYPE.value(), InvokerFangsRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.HATCHET_ENTITY_TYPE.value(), ThrownHatchetRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.FLYING_MAGMA_ENTITY_TYPE.value(), FlyingMagmaRenderer::new);
-    }
-
-    @Override
-    public void onRegisterParticleProviders(ParticleProvidersContext context) {
-        context.registerParticleProvider(ModRegistry.MAGIC_FLAME_PARTICLE_TYPE.value(), FlameParticle.Provider::new);
-        context.registerParticleProvider(ModRegistry.NECROMANCER_BUFF_PARTICLE_TYPE.value(),
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.registerMenuScreen(ModRegistry.IMBUING_MENU_TYPE, ImbuingScreen::new);
+        context.registerEntityRenderer(ModEntityTypes.PROVOKER_ENTITY_TYPE, ProvokerRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.INVOKER_ENTITY_TYPE, InvokerRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.SURRENDERED_ENTITY_TYPE, SurrenderedRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.NECROMANCER_ENTITY_TYPE, NecromancerRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.SKULL_BOLT_ENTITY_TYPE, SkullBoltRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.BASHER_ENTITY_TYPE, BasherRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.SORCERER_ENTITY_TYPE, SorcererRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.ARCHIVIST_ENTITY_TYPE, ArchivistRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.INQUISITOR_ENTITY_TYPE, InquisitorRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.MARAUDER_ENTITY_TYPE, MarauderRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.ALCHEMIST_ENTITY_TYPE, AlchemistRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.FIRECALLER_ENTITY_TYPE, FirecallerRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.INVOKER_FANGS_ENTITY_TYPE, InvokerFangsRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.HATCHET_ENTITY_TYPE, ThrownHatchetRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.FLYING_MAGMA_ENTITY_TYPE, FlyingMagmaRenderer::new);
+        context.registerParticleProvider(ModRegistry.MAGIC_FLAME_PARTICLE_TYPE, FlameParticle.Provider::new);
+        context.registerParticleProvider(ModRegistry.NECROMANCER_BUFF_PARTICLE_TYPE,
                 HeartParticle.Provider::new);
     }
 

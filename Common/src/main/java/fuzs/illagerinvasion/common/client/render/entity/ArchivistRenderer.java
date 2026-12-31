@@ -52,8 +52,7 @@ public class ArchivistRenderer extends IllagerRenderer<Archivist, ArchivistRende
                         -1,
                         EnchantTableRenderer.BOOK_TEXTURE,
                         ArchivistRenderer.this.sprites,
-                        renderState.outlineColor,
-                        null);
+                        renderState.outlineColor);
                 poseStack.popPose();
             }
         });

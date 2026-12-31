@@ -3,9 +3,9 @@ package fuzs.illagerinvasion.common.client.gui.screens.inventory;
 import fuzs.illagerinvasion.common.IllagerInvasion;
 import fuzs.illagerinvasion.common.world.inventory.ImbuingMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CyclingSlotBackground;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -54,9 +54,11 @@ public class ImbuingScreen extends AbstractContainerScreen<ImbuingMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         if (this.menu.getImbuingState().showTooltip()) {
+            int mouseX = guiGraphics.mouseX();
+            int mouseY = guiGraphics.mouseY();
             if (this.isHovering(74, 32, 28, 20, mouseX, mouseY)) {
                 guiGraphics.setTooltipForNextFrame(this.menu.getImbuingState().getComponent(), mouseX, mouseY);
             }
@@ -64,9 +66,9 @@ public class ImbuingScreen extends AbstractContainerScreen<ImbuingMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
+        guiGraphics.blit(GuiPipeline.TEXTURED,
                 TEXTURE_LOCATION,
                 this.leftPos,
                 this.topPos,
@@ -76,11 +78,11 @@ public class ImbuingScreen extends AbstractContainerScreen<ImbuingMenu> {
                 this.imageHeight,
                 256,
                 256);
-        this.bookIcon.extractRenderState(this.menu, guiGraphics, partialTick, this.leftPos, this.topPos);
-        this.toolIcon.extractRenderState(this.menu, guiGraphics, partialTick, this.leftPos, this.topPos);
-        this.gemIcon.extractRenderState(this.menu, guiGraphics, partialTick, this.leftPos, this.topPos);
+        this.bookIcon.extractRenderState(this.menu, guiGraphics, this.leftPos, this.topPos);
+        this.toolIcon.extractRenderState(this.menu, guiGraphics, this.leftPos, this.topPos);
+        this.gemIcon.extractRenderState(this.menu, guiGraphics, this.leftPos, this.topPos);
         if (this.menu.getImbuingState().showTooltip()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+            guiGraphics.blit(GuiPipeline.TEXTURED,
                     TEXTURE_LOCATION,
                     this.leftPos + 74,
                     this.topPos + 32,
