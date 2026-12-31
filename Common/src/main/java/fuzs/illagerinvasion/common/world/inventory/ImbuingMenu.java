@@ -46,28 +46,28 @@ public class ImbuingMenu extends AbstractContainerMenu {
                 ImbuingMenu.this.slotsChanged(this);
             }
         };
-        this.addSlot(new Slot(this.input, 0, 26, 54) {
+        this.addSlot(new Slot(this.input, 0, 26, 54, Slot.Section.INPUT) {
 
             @Override
             public boolean mayPlace(ItemStack itemStack) {
                 return itemStack.is(Items.ENCHANTED_BOOK);
             }
         });
-        this.addSlot(new Slot(this.input, 1, 80, 54) {
+        this.addSlot(new Slot(this.input, 1, 80, 54, Slot.Section.INPUT) {
 
             @Override
             public boolean mayPlace(ItemStack itemStack) {
                 return EnchantmentHelper.hasAnyEnchantments(itemStack);
             }
         });
-        this.addSlot(new Slot(this.input, 2, 134, 54) {
+        this.addSlot(new Slot(this.input, 2, 134, 54, Slot.Section.INPUT) {
 
             @Override
             public boolean mayPlace(ItemStack itemStack) {
                 return itemStack.is(ModItems.HALLOWED_GEM_ITEM);
             }
         });
-        this.addSlot(new Slot(this.output, 3, 80, 14) {
+        this.addSlot(new Slot(this.output, 3, 80, 14, Slot.Section.RESULT) {
 
             @Override
             public boolean mayPlace(ItemStack stack) {
@@ -92,11 +92,11 @@ public class ImbuingMenu extends AbstractContainerMenu {
         });
         for (int i = 0; i < 3; ++i) {
             for (int j = 0; j < 9; ++j) {
-                this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+                this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(inventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(inventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
         }
         this.slotsChanged(this.input);
     }

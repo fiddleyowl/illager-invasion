@@ -2,9 +2,6 @@ package fuzs.illagerinvasion.common.world.item;
 
 import fuzs.illagerinvasion.common.init.ModRegistry;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.FireChargeItem;
 import net.minecraft.world.item.context.UseOnContext;
@@ -24,7 +21,7 @@ public class MagicalFireChargeItem extends FireChargeItem {
         BlockPos blockPos = context.getClickedPos().relative(context.getClickedFace());
         if (ModRegistry.MAGIC_FIRE_BLOCK.value().defaultBlockState().canSurvive(level, blockPos)
                 && BaseFireBlock.canBePlacedAt(level, blockPos, context.getHorizontalDirection())) {
-            this.playSound(level, blockPos);
+            playSound(level, blockPos);
             level.setBlockAndUpdate(blockPos, ModRegistry.MAGIC_FIRE_BLOCK.value().defaultBlockState());
             level.gameEvent(context.getPlayer(), GameEvent.BLOCK_PLACE, blockPos);
             context.getItemInHand().consume(1, context.getPlayer());
@@ -32,15 +29,5 @@ public class MagicalFireChargeItem extends FireChargeItem {
         } else {
             return InteractionResult.FAIL;
         }
-    }
-
-    private void playSound(Level level, BlockPos pos) {
-        RandomSource randomSource = level.getRandom();
-        level.playSound(null,
-                pos,
-                SoundEvents.FIRECHARGE_USE,
-                SoundSource.BLOCKS,
-                1.0F,
-                (randomSource.nextFloat() - randomSource.nextFloat()) * 0.2F + 1.0F);
     }
 }
